@@ -1,8 +1,10 @@
-# Open Console "Identity" provider
+# Open Console connection provider
+
+Another word to describe this feature is "log-in service".
 
 In the Open Console philosophy, a right to access data is not always (and often not only) based on personal identities.  For instance, when a Service wants to show information about a website, it may only require a proof of website ownership without the need to know personal data of the visitor.
 
-Compared to [[OpenID|https://openid.net/specs/openid-connect-core-1_0.html]], there are many additional ways to get access. Besides, it uses mainly RFCs and IANA based field specifications, because they are stricter defined.  OpenID compatible output may be provided in the future.
+Compared to [[OpenID|https://openid.net/specs/openid-connect-core-1_0.html]], there are many additional ways to establish access rights. Besides, it uses mainly RFCs and IANA based field specifications, because they are stricter defined.  OpenID compatible output may be provided in the future.
 
 ## Terms
 
@@ -26,7 +28,7 @@ Compared to [[OpenID|https://openid.net/specs/openid-connect-core-1_0.html]], th
 
 A connection is established via OAuth2, which results in a visitor Session(-ID):
 
-1. In preparation, the Provider logs-in to Open Console, with a nickname and secret key specifically set for one Service which describes the data needs for that Application.  Returned is a Session(-ID), which can be reused for considerable time: you may save it.
+1. In preparation, the Provider logs-in to Open Console, with a nickname and secret key specifically set for one Service which describes the data needs for that Application.  Returned is a Session(-ID), which can be reused for considerable time: you may save it. See [[Provider Session]]
 
 2. the Provider has a website which hosts an Application.  That Application contains a "Login via Open Console" button.
 
@@ -54,4 +56,15 @@ A connection is established via OAuth2, which results in a visitor Session(-ID):
 
   * The visitor is directed around using [[OAuth2 (RFC6749)|https://datatracker.ietf.org/doc/html/rfc6749]]
   * The side-channel messages use [[JSON-LD v1.1|https://www.w3.org/TR/json-ld11/]] over REST
-  * Open Console Connect services run separately from the Owner website
+  * Open Console Connect services run separately from the Owner website.
+
+## Constants
+
+Examples on all pages show certain constants, which may change over time (as long as Open Console under this fast level of development):
+
+  * `$oc_owner` is either `$oc_owner_live` or `$oc_owner_test`
+  * `$oc_owner_live` is `https://open-console.eu`, but not yet available
+  * `$oc_owner_test` is `https://demo.open-console.eu`
+  * `$oc_connect` is either `$oc_connect_live` or `$oc_connect_test`
+  * `$oc_connect_live` is `https://connect.open-console.eu`, but not yet available
+  * `$oc_connect_test` is `https://demo-connect.open-console.eu`
