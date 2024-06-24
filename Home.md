@@ -77,3 +77,4 @@ Examples on all pages show certain constants, which may change over time (as lon
 
   * [[/application/login|https://github.com/Skrodon/open-console-connect/wiki/Provider-Session#logging-in-for-the-application]]
   * [[/application/logout|https://github.com/Skrodon/open-console-connect/wiki/Provider-Session#log-out-for-the-application]]
+  * [[/grant/get|https://github.com/Skrodon/open-console-connect/wiki/Request-Grant#get-the-information-about-a-grant]]
