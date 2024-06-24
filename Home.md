@@ -12,7 +12,7 @@ Compared to [[OpenID|https://openid.net/specs/openid-connect-core-1_0.html]], th
 
 * **Identity** (represented by an ID), personal or group Identity in Open Console.  An Identity collects personal respectively organizational information.
 
-* **Account** (represented by an ID), one login in Open Console.  Collects personal Identities, memberships of Group Identities, collected Proofs, defined Services, and established Contracts. 
+* **Account** (represented by an ID), one login in Open Console.  Collects personal Identities, memberships of Groups, collected Proofs, own published Services, and established Contracts. 
 
 * **Provider** (represented by an Identity), owns one or more Service definitions within Open Console.
 
@@ -20,11 +20,13 @@ Compared to [[OpenID|https://openid.net/specs/openid-connect-core-1_0.html]], th
 
 * **Service** (represented by an ID), describes which requirements need to be fulfilled for an Identity to get access to an Application of the Provider
 
+* **Session** (represented by an ID), is linking the Application with the Service definition.
+
 * **Contract** (represented by an ID), contains the agreement between the Provider and a personal or group Identity.
 
-* **Session** (represented by an ID), is a token which represents the login.  It refers to the Account, personal Identity, and optionally the group Identity which use the Contract.
+* **Grant** (represented by an ID), is a token which represents the access to the Application.  It refers to the Account, personal Identity, and optionally the group Identity which use a specific Contract.
 
-Only Session-IDs (which are temporary), and Contract-IDs will be exchanged between Open Console and Providers.  All other IDs stay internal in Open Console.
+Only Sessions and Grants (both are temporary) and Contracts (long lasting) are visible: all other IDs stay internal in Open Console.
 
 ## The flow
 
@@ -48,9 +50,9 @@ A connection is established via OAuth2, which results in a visitor Session(-ID):
 
 9. Based on the rules of the Contract, Open Console extracts personal and group details into new Session information.  The Session details may contain proofs.
 
-10. Coming back to the Application, the visitor presents its own Session.
+10. Coming back to the Application, the visitor presents its Grant.
 
-11. With its own Session and the visitors Session, the Provider can request details about the Contract: the Contract ID, who uses it (personal and group details), etc.
+11. With its own Session and the visitor's Grant, the Provider can request details about the Contract: the Contract ID, who uses it (personal and group details), etc.
 
 12. As long as a Contract between an Account and a Service exists, the Contract ID will not change: the Provider can use it to related visitor sessions over time.  Provided visitor details, however, may change each time a new visitor Session is established.
 
