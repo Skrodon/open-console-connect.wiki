@@ -21,15 +21,18 @@ Its response will be something like
   Content-Type: application/ld+json
 
   { '@context': $context,         # may differ between _live and _test
-    'session': $session,          # this is important: the Session ID
-    'session_expires': $expires,  # YYYY-mm-DDTHH:MM:SSZ  (always Zulu time)
+    'session': {
+       'bearer': $session,        # this is important: the Session ID
+       'expires': $expires,       # YYYY-mm-DDTHH:MM:SSZ  (always Zulu time)
+    },
     'service': {                  # some convenience service information
        'name': 'My AppName in OC'
-    },
+    }
   }
 ```
 
-The Application can use the `$session` (ID) until it `$expires` (datetime in Zulu).  You may establish multiple visitor logins with this provider session, and keep it in your database.  Expiration is in the order of 24 hours.
+The Application can use the `$session` (ID) until it `$expires` (datetime in Zulu). Expiration is in the order of 24 hours.
+You may establish multiple visitor logins with this single Session, and keep them in your database.
 
 The Provider may create multiple Sessions for the same Service.  For instance, when you run the Application on multiple hosts, each instance should create its own Session.
 
