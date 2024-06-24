@@ -36,7 +36,7 @@ A connection is established via OAuth2, which results in a visitor Session(-ID):
 
 2. the Provider has a website which hosts an Application.  That Application contains a "Login via Open Console" button. See [[Login Button]]
 
-3. A click on that login button starts an OAuth2 authentication process for the visitor.  The visitor gets redirected to the Open Console "Owner" interface, with the Session (ID) of the Provider's Service. [[Authorization Request]]
+3. A click on that login button starts an OAuth2 authentication process for the visitor.  The visitor gets redirected to the Open Console "Owner" interface, with the Session (ID) of the Provider's Service. See [[Authorization Request]]
 
 4. When the visitor is not yet logged-in or registered, it needs to take that action.  Once the visitor is logged-in, we know the Account.
 
@@ -48,11 +48,11 @@ A connection is established via OAuth2, which results in a visitor Session(-ID):
 
 8. The Account might be member of a group Identity, which has a Contract for the Service.  In this case, we have both an active personal and group Identity.
 
-9. Based on the rules of the Contract, Open Console extracts personal and group details into a Grant.  The Grant may contain proofs, for instances about email-address and website ownership.
+9. Based on the rules of the Contract, Open Console extracts personal and group details into a Grant.  The Grant may contain proofs, for instances about email-address and website ownership.  See the [[Structure of a Grant]].
 
-10. Coming back to the Application, the visitor presents its Grant. The Application may require additional authorization infrastructure, because the Contract offers few features to support this.
+10. Coming back to the Application, the visitor presents its Grant. The Application may require additional authorization infrastructure, because the Contract offers few features to support this.  See [[Authorization Response]].
 
-11. The Application can ask for details in the Grant: the Contract ID, who uses it (selected personal and group details), etc.
+11. The Application can ask for details in the Grant: the Contract ID, who uses it (selected personal and group details), etc.  See [[Request Grant]]
 
 12. As long as a Contract between an Account and a Service exists, the Contract's ID will not change: the Provider can use it to related visitor sessions over time.  Provided visitor details, however, may change each time a new Grant is established.
 
