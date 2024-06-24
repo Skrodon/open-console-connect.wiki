@@ -76,4 +76,4 @@ Examples on all pages show certain constants, which may change over time (as lon
 ## Index of REST commands offered by the Connect server(s)
 
   * [[/application/login|https://github.com/Skrodon/open-console-connect/wiki/Provider-Session#logging-in-for-the-application]]
-  * [[/application/logout|https://github.com/Skrodon/open-console-connect/wiki/Provider-Session#log-out-for-the-application]]https://docs.github.com/github/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax
+  * [[/application/logout|https://github.com/Skrodon/open-console-connect/wiki/Provider-Session#log-out-for-the-application]]
