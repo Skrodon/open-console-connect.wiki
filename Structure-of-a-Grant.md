@@ -30,8 +30,12 @@ The highest level of Grant looks like below.  It can be wrapped into a large JSO
 ```
   { '@context': $oc_context,
     '@type': 'Grant',
-    'id': 'WDJ@OI@JOJiqjodihohOhoh', # expires after some time
+    '@id': 'WDJ@OI@JOJiqjodihohOhoh', # expires after some time
     'expires': $expires,
+    'service':  {
+       'websites': [ 'https://www.doe.com' ],
+       'version': '2021v1',
+    }
     'account': {            # Optional: selected facts of the Account
        'created': '2022-12-21T15:34:12Z',
        'oc_instance': '001',
@@ -43,8 +47,7 @@ The highest level of Grant looks like below.  It can be wrapped into a large JSO
     'group': {              # Optional: selected facts of a group Identity
     },
     'contract': {
-       'id': 'WDJ@OI@JOJWqjqljdoiqjodihohOhoh', # never changes
-        'service-spec': '2021v1',               # version
+        'id': 'WDJ@OI@JOJWqjqljdoiqjodihohOhoh', # never changes
         'created': '2022-12-21T15:34:12Z',
         'last_confirm': '2022-12-21T15:36:12Z'
     },
@@ -65,5 +68,5 @@ The `proofs` ARRAY contains proofs for the selected facts, as far as required by
 
   * A `quality` of `0` means: "not proven".  A higher `quality` means more trust.
   * The `algorithms` will be explained elsewhere in this wiki.
-  * The `proofs` will also contain proofs for values which are not included in the `account`, `person`, or `group` structures.
+  * The `proofs` will only contain proofs for values which are included in the `service`, `account`, `person`, or `group` structures.
   * The structures will not show any ID, except the contract ID.
