@@ -8,7 +8,7 @@ Compared to [[OpenID|https://openid.net/specs/openid-connect-core-1_0.html]], th
 
 ## Terms
 
-* **ID**, identifier assigned the Open Console instance.  IDs are cryptographically random, and max 128 printable ASCII characters long, a [[Bearer token (RFC6750)|http://tools.ietf.org/html/rfc6750]]. Only Session-IDs (which are temporary), and Contract-IDs will be exchanged between Open Console and Providers.  We MAY implement [[token introspection (RFC7662)|https://datatracker.ietf.org/doc/html/rfc7662]] on those IDs.
+* **ID**, identifier assigned the Open Console instance.  IDs are cryptographically random, and max 128 printable ASCII characters long, a [[Bearer token (RFC6750)|http://tools.ietf.org/html/rfc6750]].  We MAY implement [[token introspection (RFC7662)|https://datatracker.ietf.org/doc/html/rfc7662]] on those IDs.
 
 * **Identity** (represented by an ID), personal or group Identity in Open Console.  An Identity collects personal respectively organizational information.
 
@@ -23,6 +23,8 @@ Compared to [[OpenID|https://openid.net/specs/openid-connect-core-1_0.html]], th
 * **Contract** (represented by an ID), contains the agreement between the Provider and a personal or group Identity.
 
 * **Session** (represented by an ID), is a token which represents the login.  It refers to the Account, personal Identity, and optionally the group Identity which use the Contract.
+
+Only Session-IDs (which are temporary), and Contract-IDs will be exchanged between Open Console and Providers.  All other IDs stay internal in Open Console.
 
 ## The flow
 
