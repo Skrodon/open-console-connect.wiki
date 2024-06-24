@@ -48,9 +48,9 @@ A connection is established via OAuth2, which results in a visitor Session(-ID):
 
 8. The Account might be member of a group Identity, which has a Contract for the Service.  In this case, we have both an active personal and group Identity.
 
-9. Based on the rules of the Contract, Open Console extracts personal and group details into a Grant.  The Grant may contain proofs, for instances about email-address and website verification or
+9. Based on the rules of the Contract, Open Console extracts personal and group details into a Grant.  The Grant may contain proofs, for instances about email-address and website ownership.
 
-10. Coming back to the Application, the visitor presents its Grant.  The Application may with to refer to the Grant as "user" or "identity" in the OpenID sense.
+10. Coming back to the Application, the visitor presents its Grant.  The Application may wish to refer to the Grant as "user" or "identity" in the OpenID sense. The Application may require additional authorization infrastructure.
 
 11. The Application can ask for details in the Grant: the Contract ID, who uses it (selected personal and group details), etc.
 
@@ -76,4 +76,4 @@ Examples on all pages show certain constants, which may change over time (as lon
 ## Index of REST commands offered by the Connect server(s)
 
   * [[/application/login|https://github.com/Skrodon/open-console-connect/wiki/Provider-Session#logging-in-for-the-application]]
-  * [[/application/logout|https://github.com/Skrodon/open-console-connect/wiki/Provider-Session#log-out-for-the-application]]
+  * [[/application/logout|https://github.com/Skrodon/open-console-connect/wiki/Provider-Session#log-out-for-the-application]]https://docs.github.com/github/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax
