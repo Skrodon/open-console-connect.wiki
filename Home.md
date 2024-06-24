@@ -49,3 +49,9 @@ A connection is established via OAuth2, which results in a visitor Session(-ID):
 11. With its own Session and the visitors Session, the Provider can request details about the Contract: the Contract ID, who uses it (personal and group details), etc.
 
 12. As long as a Contract between an Account and a Service exists, the Contract ID will not change: the Provider can use it to related visitor sessions over time.  Provided visitor details, however, may change each time a new visitor Session is established.
+
+## Technology
+
+  * The visitor is directed around using [[OAuth2 (RFC6749)|https://datatracker.ietf.org/doc/html/rfc6749]]
+  * The side-channel messages use [[JSON-LD v1.1|https://www.w3.org/TR/json-ld11/]] over REST
+  * Open Console Connect services run separately from the Owner website
