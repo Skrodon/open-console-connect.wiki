@@ -68,3 +68,4 @@ Examples on all pages show certain constants, which may change over time (as lon
   * `$oc_connect` is either `$oc_connect_live` or `$oc_connect_test`
   * `$oc_connect_live` is `https://connect.open-console.eu`, but not yet available
   * `$oc_connect_test` is `https://demo-connect.open-console.eu`
+  * `$oc_context` is `https://open-console/connect/v001`
