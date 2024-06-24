@@ -1,6 +1,6 @@
 # Purpose of the Provider Session
 
-Before the Provider's Application can offer the "Login by Open Console" service, it need to authenticate itself.  One of the main reasons to require this dynamic Session, is to hide internal static Open Console identities from the nasty outside world.
+Before the Provider's Application can offer the "Login by Open Console" service, it need to authenticate itself.  One of the main reasons to require this dynamic Session, is to hide internal static Open Console identifiers from the nasty outside world.  Internal identifiers will live long, external identifiers live short.
 
 ## Logging-in for the Application
 
