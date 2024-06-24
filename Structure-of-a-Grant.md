@@ -34,15 +34,15 @@ The highest level of Grant looks like below.  It can be wrapped into a large JSO
     'expires': $expires,
     'service':  {
        'websites': [ 'https://www.doe.com' ],
-       'version': '2021v1',
-    }
+       'version': '2021v1'
+    },
     'account': {            # Optional: selected facts of the Account
        'created': '2022-12-21T15:34:12Z',
-       'oc_instance': '001',
-    }
+       'oc_instance': '001'
+    },
     'person': {             # Optional: selected facts of a personal Identity
        'name': 'John Doe',
-       'email': [ 'joe@doe.com', 'joe@example.com' ],
+       'email': [ 'joe@doe.com', 'joe@example.com' ]
     },
     'group': {              # Optional: selected facts of a group Identity
     },
