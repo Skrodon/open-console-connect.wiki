@@ -22,7 +22,7 @@ Its response will be something like
 
   { '@context': $context,         # may differ between _live and _test
     'session': $session,          # this is important: the Session ID
-    'session_expires' : $expires, # YYYY-mm-DDTHH:MM:SSZ  (always Zulu time)
+    'session_expires': $expires,  # YYYY-mm-DDTHH:MM:SSZ  (always Zulu time)
     'service': {                  # some convenience service information
        'name': 'My AppName in OC'
     },
