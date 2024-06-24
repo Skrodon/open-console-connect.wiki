@@ -8,7 +8,7 @@ Compared to [[OpenID|https://openid.net/specs/openid-connect-core-1_0.html]], th
 
 ## Terms
 
-* **ID**, identifier assigned the Open Console instance.  IDs are cryptographically random, and max 128 printable ASCII characters long.  Only Session-IDs (which temporary), and Contract-IDs will be exchanged between Open Console and Providers.  We MAY implement [[Token introspection (RFC7662)|https://datatracker.ietf.org/doc/html/rfc7662]] on those IDs.
+* **ID**, identifier assigned the Open Console instance.  IDs are cryptographically random, and max 128 printable ASCII characters long, a [[Bearer token (RFC6750)|http://tools.ietf.org/html/rfc6750]]. Only Session-IDs (which are temporary), and Contract-IDs will be exchanged between Open Console and Providers.  We MAY implement [[token introspection (RFC7662)|https://datatracker.ietf.org/doc/html/rfc7662]] on those IDs.
 
 * **Identity** (represented by an ID), personal or group Identity in Open Console.  An Identity collects personal respectively organizational information.
 
@@ -67,4 +67,9 @@ Examples on all pages show certain constants, which may change over time (as lon
   * `$oc_connect_live` is `https://connect.open-console.eu`, but not yet available
   * `$oc_connect_test` is `https://demo-connect.open-console.eu`
   * `$oc_context` is `https://open-console/connect/v001`
-  * `$myowner` is set in the Application login: it refers to the website where the user should authenticate 
+  * `$myowner` is set in the Application login: it refers to the website where the user should authenticate
+
+## Index of REST commands offered by the Connect server(s)
+
+  * [[/application/login|https://github.com/Skrodon/open-console-connect/wiki/Provider-Session#logging-in-for-the-application]]
+  * [[/application/logout|https://github.com/Skrodon/open-console-connect/wiki/Provider-Session#log-out-for-the-application]]
