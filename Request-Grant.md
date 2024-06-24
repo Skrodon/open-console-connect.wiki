@@ -4,7 +4,7 @@ Close to all logins will be followed by collecting the Grant details.
 
 The request will be
 ```
-  GET /grant/get&id=$grant
+  GET /grant/get&id=$mygrant
   Host: $oc_connect
   Authentication: Bearer $service_token
 ```
@@ -16,7 +16,7 @@ The response contains a [[Grant specification|https://github.com/Skrodon/open-co
 
   { '@context': $oc_context,
     '@type': 'Grant',
-    '@id': 'WDJ@OI@JOJiqjodihohOhoh', # expires after some time
+    '@id': $mygrant,
     'expires': $expires,
     'service':  { ... },
     'account':  { ... },
