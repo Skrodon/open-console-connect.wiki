@@ -8,7 +8,7 @@ Compared to [[OpenID|https://openid.net/specs/openid-connect-core-1_0.html]], th
 
 ## Terms
 
-* **ID**, identifier assigned the Open Console instance.  IDs are cryptographically random, and max 128 printable ASCII characters long.  Only Session-IDs (which temporary), and Contract-IDs will be exchanged between Open Console and Providers.
+* **ID**, identifier assigned the Open Console instance.  IDs are cryptographically random, and max 128 printable ASCII characters long.  Only Session-IDs (which temporary), and Contract-IDs will be exchanged between Open Console and Providers.  We MAY implement [[Token introspection (RFC7662)|https://datatracker.ietf.org/doc/html/rfc7662]] on those IDs.
 
 * **Identity** (represented by an ID), personal or group Identity in Open Console.  An Identity collects personal respectively organizational information.
 
@@ -30,9 +30,9 @@ A connection is established via OAuth2, which results in a visitor Session(-ID):
 
 1. In preparation, the Provider logs-in to Open Console, with a nickname and secret key specifically set for one Service which describes the data needs for that Application.  Returned is a Session(-ID), which can be reused for considerable time: you may save it. See [[Provider Session]]
 
-2. the Provider has a website which hosts an Application.  That Application contains a "Login via Open Console" button.
+2. the Provider has a website which hosts an Application.  That Application contains a "Login via Open Console" button. See [[Login Button]]
 
-3. A click on that login button starts an OAuth2 authentication process for the visitor.  The visitor gets redirected to the Open Console "Owner" interface, with the Session (ID) of the Provider's Service. 
+3. A click on that login button starts an OAuth2 authentication process for the visitor.  The visitor gets redirected to the Open Console "Owner" interface, with the Session (ID) of the Provider's Service. [[Authorization Request]]
 
 4. When the visitor is not yet logged-in or registered, it needs to take that action.  Once the visitor is logged-in, we know the Account.
 
@@ -55,17 +55,16 @@ A connection is established via OAuth2, which results in a visitor Session(-ID):
 ## Technology
 
   * The visitor is directed around using [[OAuth2 (RFC6749)|https://datatracker.ietf.org/doc/html/rfc6749]]
-  * The side-channel messages use [[JSON-LD v1.1|https://www.w3.org/TR/json-ld11/]] over REST
-  * Open Console Connect services run separately from the Owner website.
+  * The side-channel messages use [[JSON-LD v1.1|https://www.w3.org/TR/json-ld11/]] for serialization, and [[JWT (RFC7519)|https://datatracker.ietf.org/doc/html/rfc7519]] for signing
+  * Messages are transported over a REST interface to the Connect server.
+  * Open Console Connect actions run separately from the Open Console Owner website.
 
 ## Constants
 
 Examples on all pages show certain constants, which may change over time (as long as Open Console under this fast level of development):
 
-  * `$oc_owner` is either `$oc_owner_live` or `$oc_owner_test`
-  * `$oc_owner_live` is `https://open-console.eu`, but not yet available
-  * `$oc_owner_test` is `https://demo.open-console.eu`
   * `$oc_connect` is either `$oc_connect_live` or `$oc_connect_test`
   * `$oc_connect_live` is `https://connect.open-console.eu`, but not yet available
   * `$oc_connect_test` is `https://demo-connect.open-console.eu`
   * `$oc_context` is `https://open-console/connect/v001`
+  * `$myowner` is set in the Application login: it refers to the website where the user should authenticate 
