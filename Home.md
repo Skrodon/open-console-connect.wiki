@@ -24,7 +24,7 @@ Compared to [[OpenID|https://openid.net/specs/openid-connect-core-1_0.html]], th
 
 * **Contract** (represented by an ID), contains the agreement between the Provider and a personal or group Identity.
 
-* **Grant** (represented by an ID), is a token which represents the access to the Application.  It refers to the Account, personal Identity, and optionally the group Identity which use a specific Contract.
+* **Grant** (represented by an ID), is a token which represents the access to the Application. It captures facts from the Account, personal and optional group Identity, the Contract, and administrative facts like expiration. The Application may wish to refer to the Grant as "user" or "identity" in the OpenID sense.
 
 Only Sessions and Grants (both are temporary) and Contracts (long lasting) are visible: all other IDs stay internal in Open Console.
 
@@ -50,7 +50,7 @@ A connection is established via OAuth2, which results in a visitor Session(-ID):
 
 9. Based on the rules of the Contract, Open Console extracts personal and group details into a Grant.  The Grant may contain proofs, for instances about email-address and website ownership.
 
-10. Coming back to the Application, the visitor presents its Grant.  The Application may wish to refer to the Grant as "user" or "identity" in the OpenID sense. The Application may require additional authorization infrastructure.
+10. Coming back to the Application, the visitor presents its Grant. The Application may require additional authorization infrastructure, because the Contract offers few features to support this.
 
 11. The Application can ask for details in the Grant: the Contract ID, who uses it (selected personal and group details), etc.
 
