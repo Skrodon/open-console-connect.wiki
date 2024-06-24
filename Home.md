@@ -1,0 +1,51 @@
+# Open Console "Identity" provider
+
+In the Open Console philosophy, a right to access data is not always (and often not only) based on personal identities.  For instance, when a Service wants to show information about a website, it may only require a proof of website ownership without the need to know personal data of the visitor.
+
+Compared to [[OpenID|https://openid.net/specs/openid-connect-core-1_0.html]], there are many additional ways to get access. Besides, it uses mainly RFCs and IANA based field specifications, because they are stricter defined.  OpenID compatible output may be provided in the future.
+
+## Terms
+
+* **ID**, identifier assigned the Open Console instance.  IDs are cryptographically random, and max 128 printable ASCII characters long.  Only Session-IDs (which temporary), and Contract-IDs will be exchanged between Open Console and Providers.
+
+* **Identity** (represented by an ID), personal or group Identity in Open Console.  An Identity collects personal respectively organizational information.
+
+* **Account** (represented by an ID), one login in Open Console.  Collects personal Identities, memberships of Group Identities, collected Proofs, defined Services, and established Contracts. 
+
+* **Provider** (represented by an Identity), owns one or more Service definitions within Open Console.
+
+* **Application**, is a (web)service which is offered by the Provider.  Open Console is used as authentication for it.
+
+* **Service** (represented by an ID), describes which requirements need to be fulfilled for an Identity to get access to an Application of the Provider
+
+* **Contract** (represented by an ID), contains the agreement between the Provider and a personal or group Identity.
+
+* **Session** (represented by an ID), is a token which represents the login.  It refers to the Account, personal Identity, and optionally the group Identity which use the Contract.
+
+## The flow
+
+A connection is established via OAuth2, which results in a visitor Session(-ID):
+
+1. In preparation, the Provider logs-in to Open Console, with a nickname and secret key specifically set for one Service which describes the data needs for that Application.  Returned is a Session(-ID), which can be reused for considerable time: you may save it.
+
+2. the Provider has a website which hosts an Application.  That Application contains a "Login via Open Console" button.
+
+3. A click on that login button starts an OAuth2 authentication process for the visitor.  The visitor gets redirected to the Open Console "Owner" interface, with the Session (ID) of the Provider's Service. 
+
+4. When the visitor is not yet logged-in or registered, it needs to take that action.  Once the visitor is logged-in, we know the Account.
+
+5. The Provider's Session leads to a Service definition.
+
+6. When the Account has no Contact for the Service, it will be asked to create one.  The Contract is assigned to a personal Identity or a group.
+
+7. The Account may have a personal Identity which has a Contract for the Service.  In which case, the active personal Identity is known.
+
+8. The Account might be member of a group Identity, which has a Contract for the Service.  In this case, we have both an active personal and group Identity.
+
+9. Based on the rules of the Contract, Open Console extracts personal and group details into new Session information.  The Session details may contain proofs.
+
+10. Coming back to the Application, the visitor presents its own Session.
+
+11. With its own Session and the visitors Session, the Provider can request details about the Contract: the Contract ID, who uses it (personal and group details), etc.
+
+12. As long as a Contract between an Account and a Service exists, the Contract ID will not change: the Provider can use it to related visitor sessions over time.  Provided visitor details, however, may change each time a new visitor Session is established.
