@@ -48,13 +48,13 @@ A connection is established via OAuth2, which results in a visitor Session(-ID):
 
 8. The Account might be member of a group Identity, which has a Contract for the Service.  In this case, we have both an active personal and group Identity.
 
-9. Based on the rules of the Contract, Open Console extracts personal and group details into new Session information.  The Session details may contain proofs.
+9. Based on the rules of the Contract, Open Console extracts personal and group details into a Grant.  The Grant may contain proofs, for instances about email-address and website verification or
 
-10. Coming back to the Application, the visitor presents its Grant.
+10. Coming back to the Application, the visitor presents its Grant.  The Application may with to refer to the Grant as "user" or "identity" in the OpenID sense.
 
-11. With its own Session and the visitor's Grant, the Provider can request details about the Contract: the Contract ID, who uses it (personal and group details), etc.
+11. The Application can ask for details in the Grant: the Contract ID, who uses it (selected personal and group details), etc.
 
-12. As long as a Contract between an Account and a Service exists, the Contract ID will not change: the Provider can use it to related visitor sessions over time.  Provided visitor details, however, may change each time a new visitor Session is established.
+12. As long as a Contract between an Account and a Service exists, the Contract's ID will not change: the Provider can use it to related visitor sessions over time.  Provided visitor details, however, may change each time a new Grant is established.
 
 ## Technology
 
