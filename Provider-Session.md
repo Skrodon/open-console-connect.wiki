@@ -41,4 +41,12 @@ When you do not need a Session anymore, you MAY explicitly remove it: when leake
   Host: $oc_connect
   Authentication: Bearer $session
 ```
+This leads to a response like
+```
+  HTTP/1.1 200 OK
+  Content-Type: application/ld+json
 
+  { '@context': $context
+  }
+```
+  
