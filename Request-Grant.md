@@ -1,10 +1,12 @@
 Close to all logins will be followed by collecting the Grant details.
 
-# Get the information about a Grant
+# Get the information about a Grant: userinfo
+
+The commonly used term for the data which is exchanged between the Application and the Authentication server is `userinfo`, so this name is used here.  However, with Open Console, the Grant contains much more information than only some personal user data.
 
 The request will be
 ```
-  GET /grant/get&id=$mygrant
+  GET /grant/userinfo&grant=$mygrant
   Host: $oc_connect
   Authentication: Bearer $service_token
 ```
@@ -23,5 +25,5 @@ The response contains a [[Grant specification|https://github.com/Skrodon/open-co
     'person':   { ... },
     'group':    { ... },
     'contract': { ... },
-    'proofs': [ ... ]
+    'proofs': [ { ... }, ... ]
   }
