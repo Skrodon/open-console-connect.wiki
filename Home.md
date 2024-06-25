@@ -70,8 +70,13 @@ Examples on all pages show certain constants, which may change over time (as lon
   * `$oc_connect` is either `$oc_connect_live` or `$oc_connect_test`
   * `$oc_connect_live` is `https://connect.open-console.eu`, but not yet available
   * `$oc_connect_test` is `https://demo-connect.open-console.eu`
-  * `$oc_context` is `https://open-console/connect/v001`
-  * `$myowner` is set in the Application login: it refers to the website where the user should authenticate
+  * `$oc_context` is `https://connect.open-console.eu/schema/v001`
+
+Values presented at Application login:
+  * `$myowner`, refers to the website where people can enter Open Console.  Can be used for creating links to docs etc,
+  * `$myaccess`, endpoint to get a new Grant (access token)
+  * `$myrefesh`, endpoint to refresh your Grant content (refresh token)
+  * `$myuserinfo`, endpoint to collect the details of a Grant
 
 ## Index of REST commands offered by the Connect server(s)
 
