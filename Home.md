@@ -74,9 +74,9 @@ Examples on all pages show certain constants, which may change over time (as lon
 
 Values presented at Application login:
   * `$myowner`, refers to the website where people can enter Open Console.  Can be used for creating links to docs etc,
-  * `$myaccess`, endpoint to get a new Grant (access token)
+  * `$myaccess`, endpoint to get a new Grant (OAuth2 Token Endpoint, access token)
   * `$myrefesh`, endpoint to refresh your Grant content (refresh token)
-  * `$myuserinfo`, endpoint to collect the details of a Grant
+  * `$myuserinfo`, endpoint to collect the details of a Grant (OpenID-like)
 
 ## Index of REST commands offered by the Connect server(s)
 
