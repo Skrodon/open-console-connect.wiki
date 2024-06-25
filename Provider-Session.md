@@ -7,12 +7,12 @@ Before the Provider's Application can offer the "Login by Open Console" service,
 The Application of the Provider relates to (one or more) Service definitions in Open Console.  When a Service definition is created, it will create a bearer `$service_token`.  You need to copy this token into the configuration of your Application.
 
 First, send this REST message:
-
 ```
-  GET /application/login
+  GET /application/login&jwt=false
   Host: $oc_connect
   Authentication: Bearer $service_token
 ```
+The `jwt=false` parameter flags whether [[JWT for Oauth2 (RFC9068)|https://datatracker.ietf.org/doc/html/rfc9068]] is supported by the client.  On the moment, this is not implemented.  The default is `true`, so you need to set this explicitly to `false` now.
 
 Its response will be something like
 
@@ -46,16 +46,19 @@ The Provider may create multiple Sessions for the same Service.  For instance, w
 
 When you do not need a Session anymore, you MAY explicitly remove it: when leaked, no-one will be able to use it anymore.
 ```
-  GET /application/logout
+  GET /application/logout&grace=T24H
   Host: $oc_connect
-  Authentication: Bearer $session
+  Authentication: Bearer $app_session
 ```
+Be aware that people may still be using this `$app_session` to login, because it is used in the link for the "login" button in the visitor's browser.  Therefore, you can add a `grace` period (an [[ISO8601 Duration|https://en.wikipedia.org/wiki/ISO_8601]]).  Open Console will keep the application session active until the grace period is over.  Meanwhile, the application must have logged-in again, to use a new session key.
+
 This leads to a response like
 ```
   HTTP/1.1 200 OK
   Content-Type: application/ld+json
 
-  { '@context': $context
+  { '@context': $oc_context,
+    'grace_end': '2026-03-08T12:12:12Z'
   }
 ```
   
