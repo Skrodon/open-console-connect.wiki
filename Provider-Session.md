@@ -22,11 +22,17 @@ Its response will be something like
 
   { '@context': $context,         # may differ between _live and _test
     'session': {
-       'bearer': $session,        # this is important: the Session ID
+       'bearer': $app_session,    # this is important: the Session ID
        'expires': $expires,       # YYYY-mm-DDTHH:MM:SSZ  (always Zulu time)
     },
     'service': {                  # some convenience service information
        'name': 'My AppName in OC'
+    },
+    'connect': {                  # configuration of Open Console Connect
+       'access_token_path': $myaccess,    # absolute URL
+       'refresh_token_path': $myrefresh,  # absolute URL
+       'userinfo_path': $myuserinfo,      # absolute URL
+       'owner_website': $myowner          # absolute URL
     }
   }
 ```
