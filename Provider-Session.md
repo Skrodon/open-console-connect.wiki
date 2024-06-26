@@ -9,7 +9,7 @@ The Application of the Provider relates to (one or more) Service definitions in 
 First, send this REST message:
 ```
   GET /application/login&jwt=false
-  Host: $oc_connect
+  Host: $oc_connect(host)
   Authentication: Bearer $service_token
 ```
 The `jwt=false` parameter flags whether [[JWT for Oauth2 (RFC9068)|https://datatracker.ietf.org/doc/html/rfc9068]] is supported by the client.  On the moment, this is not implemented.  The default is `true`, so you need to set this explicitly to `false` now.
@@ -18,9 +18,11 @@ Its response will be something like
 
 ```
   HTTP/1.1 200 OK
-  Content-Type: application/ld+json
+  Content-Type: application/ld+json;charset=UTF-8
 
-  { '@context': $context,         # may differ between _live and _test
+  {
+
+    '@context': $context,         # may differ between _live and _test
     'session': {
        'bearer': $app_session,    # this is important: the Session ID
        'expires': $expires,       # YYYY-mm-DDTHH:MM:SSZ  (always Zulu time)
