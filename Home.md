@@ -32,7 +32,7 @@ Only Sessions and Grants (both are temporary) and Contracts (long lasting) are v
 
 A connection is established via OAuth2, which results in a visitor Session(-ID):
 
-1. In preparation, the Provider logs-in to Open Console, with a nickname and secret key specifically set for one Service which describes the data needs for that Application.  Returned is a Session(-ID), which can be reused for considerable time: you may save it. See [[Provider Session]]
+1. In preparation, the Provider logs-in to Open Console, with a nickname and secret key specifically set for one Service which describes the data needs for that Application.  Returned is a Session(-ID), which can be reused for considerable time: you may save it. See [[Application Session]]
 
 2. the Provider has a website which hosts an Application.  That Application contains a "Login via Open Console" button. See [[Login Button]]
 
