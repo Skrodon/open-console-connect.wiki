@@ -56,6 +56,8 @@ A connection is established via OAuth2, which results in a visitor Session(-ID):
 
 12. As long as a Contract between an Account and a Service exists, the Contract's ID will not change: the Provider can use it to related visitor sessions over time.  Provided visitor details, however, may change each time a new Grant is established.
 
+
+
 ## Technology
 
   * The visitor is directed around using [[OAuth2 (RFC6749)|https://datatracker.ietf.org/doc/html/rfc6749]]
