@@ -18,7 +18,7 @@ Its response will be something like
 
 ```
   HTTP/1.1 200 OK
-  Content-Type: application/ld+json;charset=UTF-8
+  Content-Type: application/ld+json; charset=UTF-8
 
   {
 
@@ -57,7 +57,7 @@ Be aware that people may still be using this `$app_session` to login, because it
 This leads to a response like
 ```
   HTTP/1.1 200 OK
-  Content-Type: application/ld+json
+  Content-Type: application/ld+json; charset=UTF-8
 
   { '@context': $oc_context,
     'grace_end': '2026-03-08T12:12:12Z'
