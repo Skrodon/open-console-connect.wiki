@@ -8,7 +8,7 @@ The Application of the Provider relates to (one or more) Service definitions in 
 
 First, send this REST message:
 ```
-  GET /application/login&jwt=false
+  GET /application/login?jwt=false
   Host: $oc_connect(host)
   Authentication: Bearer $service_token
 ```
@@ -48,7 +48,7 @@ The Provider may create multiple Sessions for the same Service.  For instance, w
 
 When you do not need a Session anymore, you MAY explicitly remove it: when leaked, no-one will be able to use it anymore.
 ```
-  GET /application/logout&grace=T24H
+  GET /application/logout?grace=T24H
   Host: $oc_connect
   Authentication: Bearer $app_session
 ```
