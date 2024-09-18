@@ -16,12 +16,9 @@ The `$bearer` originates from your application instance login reply: `session/be
 The response contains a [[Grant specification|https://github.com/Skrodon/open-console-connect/wiki/Structure-of-a-Grant#the-grant-content]]
 ```
   HTTP/1.1 200 OK
-  Content-Type: application/ld+json
+  Content-Type: application/json
 
-  { '@context': $oc_context,
-    '@type': 'Grant',
-    '@id': $mygrant,
-    'expires': $expires,
+  { 'expires': $expires,
     'service':  { ... },
     'account':  { ... },
     'person':   { ... },
