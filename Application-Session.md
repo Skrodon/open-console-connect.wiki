@@ -18,7 +18,7 @@ First, send this REST message:
      "jwt": false,
   }
 ```
-The `jwt=false` parameter flags whether [[JWT for Oauth2 (RFC9068)|https://datatracker.ietf.org/doc/html/rfc9068]] is supported by the client.  On the moment, this is not implemented.  The default is `false`.
+The `jwt=false` optional parameter flags whether [[JWT for Oauth2 (RFC9068)|https://datatracker.ietf.org/doc/html/rfc9068]] is supported by the client.  On the moment, this is not implemented.  The default is `false`.
 
 Its response will be something like
 
