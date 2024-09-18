@@ -56,7 +56,9 @@ The highest level of Grant looks like below.  It can be wrapped into a large JSO
 
 The `proofs` ARRAY contains proofs for the selected facts, as far as required by the Service specification.  Proofs look like this:
 ```
-  { 'algorithm': 'EmailAddress1',
+  { 'set': 'emailaddrs',
+    'element': 'emailaddr',
+    `algorithm': 'email',
     'quality': 50,
     'about': 'joe@doe.com',
     'created': '2024-08-04T12:23:34Z',
