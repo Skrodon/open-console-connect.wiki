@@ -8,21 +8,25 @@ The Application of the Provider relates to (one or more) Service definitions in 
 
 First, send this REST message:
 ```
-  GET /application/login?jwt=false
+  POST /application/login
   Host: $oc_connect(host)
   Authentication: Bearer $service_token
+  Content-Type: application/json
+
+  {  "secret" : "your server secret",
+     "server":  "your instance identification",
+     "jwt": false,
+  }
 ```
-The `jwt=false` parameter flags whether [[JWT for Oauth2 (RFC9068)|https://datatracker.ietf.org/doc/html/rfc9068]] is supported by the client.  On the moment, this is not implemented.  The default is `true`, so you need to set this explicitly to `false` now.
+The `jwt=false` parameter flags whether [[JWT for Oauth2 (RFC9068)|https://datatracker.ietf.org/doc/html/rfc9068]] is supported by the client.  On the moment, this is not implemented.  The default is `false`.
 
 Its response will be something like
 
 ```
   HTTP/1.1 200 OK
-  Content-Type: application/ld+json; charset=UTF-8
+  Content-Type: application/json; charset=UTF-8
 
   {
-
-    '@context': $context,         # may differ between _live and _test
     'session': {
        'bearer': $app_session,    # this is important: the Session ID
        'expires': $expires,       # YYYY-mm-DDTHH:MM:SSZ  (always Zulu time)
@@ -57,9 +61,9 @@ Be aware that people may still be using this `$app_session` to login, because it
 This leads to a response like
 ```
   HTTP/1.1 200 OK
-  Content-Type: application/ld+json; charset=UTF-8
+  Content-Type: application/json; charset=UTF-8
 
-  { '@context': $oc_context,
+  {
     'grace_end': '2026-03-08T12:12:12Z'
   }
 ```
