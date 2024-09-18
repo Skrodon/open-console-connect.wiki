@@ -53,7 +53,7 @@ The Provider may create multiple Sessions for the same Service.  For instance, w
 
 When you do not need a Session anymore, you MAY explicitly remove it: when leaked, no-one will be able to use it anymore.
 ```
-  GET /application/logout?grace=T24H
+  GET /application/logout?grace=P24H
   Host: $oc_connect
   Authentication: Bearer $app_session
 ```
