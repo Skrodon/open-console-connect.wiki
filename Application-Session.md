@@ -29,6 +29,7 @@ Its response will be something like
   {
     'session': {
        'bearer': $app_session,    # this is important: the Session ID
+       'created': $now,
        'expires': $expires,       # YYYY-mm-DDTHH:MM:SSZ  (always Zulu time)
     },
     'service': {                  # some convenience service information
