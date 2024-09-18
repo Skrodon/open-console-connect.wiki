@@ -8,8 +8,10 @@ The request will be
 ```
   GET /grant/userinfo&grant=$mygrant
   Host: $oc_connect
-  Authentication: Bearer $service_token
+  Authentication: Bearer $bearer
 ```
+
+The `$bearer` originates from your application instance login reply: `session/bearer` (some token containing `:T:`)
 
 The response contains a [[Grant specification|https://github.com/Skrodon/open-console-connect/wiki/Structure-of-a-Grant#the-grant-content]]
 ```
