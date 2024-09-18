@@ -57,7 +57,9 @@ When you do not need a Session anymore, you MAY explicitly remove it: when leake
   Host: $oc_connect
   Authentication: Bearer $app_session
 ```
-Be aware that people may still be using this `$app_session` to login, because it is used in the link for the "login" button in the visitor's browser.  Therefore, you can add a `grace` period (an [[ISO8601 Duration|https://en.wikipedia.org/wiki/ISO_8601]]).  Open Console will keep the application session active until the grace period is over.  Meanwhile, the application must have logged-in again, to use a new session key.
+Be aware that people may still be using this `$app_session` to login, because it is used in the link for the "login" button in the visitor's browser.  Therefore, you can add a `grace` period (an [[ISO8601 Duration|https://en.wikipedia.org/wiki/ISO_8601]]).  Open Console will keep the application session active until the grace period is over.  The default grace period is `P1D` (one day).
+
+Meanwhile, the application must have logged-in again, to use a new session bearer key.
 
 This leads to a response like
 ```
