@@ -28,9 +28,8 @@ When the Contract is needed to produce a new Grant, it is checked whether things
 
 The highest level of Grant looks like below.  It can be wrapped into a large JSON document, and will probably be signed via JWT.
 ```
-  { '@context': $oc_context,
-    '@type': 'Grant',
-    '@id': 'WDJ@OI@JOJiqjodihohOhoh', # expires after some time
+  {
+    'id': 'WDJ@OI@JOJiqjodihohOhoh', # expires after some time
     'expires': $expires,
     'service':  {
        'websites': [ 'https://www.doe.com' ],
@@ -47,7 +46,7 @@ The highest level of Grant looks like below.  It can be wrapped into a large JSO
     'group': {              # Optional: selected facts of a group Identity
     },
     'contract': {
-        'id': 'WDJ@OI@JOJWqjqljdoiqjodihohOhoh', # never changes
+        'id': 'xyz:C:WDJ@OI@JOJWqjqljdoiqjodihohOhoh', # never changes
         'created': '2022-12-21T15:34:12Z',
         'last_confirm': '2022-12-21T15:36:12Z'
     },
@@ -57,8 +56,7 @@ The highest level of Grant looks like below.  It can be wrapped into a large JSO
 
 The `proofs` ARRAY contains proofs for the selected facts, as far as required by the Service specification.  Proofs look like this:
 ```
-  { '@type': 'ProofEmailAddress',
-    'algorithm': 'EmailAddress1',
+  { 'algorithm': 'EmailAddress1',
     'quality': 50,
     'about': 'joe@doe.com',
     'created': '2024-08-04T12:23:34Z',
