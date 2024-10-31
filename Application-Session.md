@@ -36,15 +36,15 @@ Its response will be something like
        'name': 'My AppName in OC'
     },
     'connect': {                  # configuration of Open Console Connect
-       'new_grant':     $myaccess,    # absolute URL (access_token_path)
-       'refresh_grant': $myrefresh,   # absolute URL (refresh_token_path)
-       'userinfo':      $myuserinfo,  # absolute URL (userinfo_path)
+       'user_login':    $myaccess,    # absolute URL (access_token_path)
+       'refresh_login': $myrefresh,   # absolute URL (refresh_token_path)
+       'user_info':     $myuserinfo,  # absolute URL (userinfo_path)
        'owner_website': $myowner      # absolute URL
     }
   }
 ```
 
-The Application can use the `$app_session` (ID) until it `$expires` (datetime in Zulu). Expiration is in the order of 24 hours.
+The Application can use the `$app_session` (ID) until it `$expires` (DateTime in Zulu). Expiration is in the order of 24 hours.
 You may establish multiple visitor logins with this single Session, and keep them in your database.
 
 The Provider may create multiple Sessions for the same Service.  For instance, when you run the Application on multiple hosts, each instance should create its own Session.
