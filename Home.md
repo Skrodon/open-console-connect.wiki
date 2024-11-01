@@ -36,11 +36,11 @@ A connection is established via OAuth2, which results in a visitor Session(-ID):
 
 2. the Provider has a website which hosts an Application.  That Application contains a "Login via Open Console" button. See [[Login Button]]
 
-3. A click on that login button starts an OAuth2 authentication process for the visitor.  The visitor gets redirected to the Open Console "Owner" interface, with the Session (ID) of the Provider's Service. See [[Authorization Request]]
+3. A click on that login button starts an OAuth2 authentication process for the visitor (user).  The visitor gets redirected to the Open Console "Connect" interface, with the Session (ID) of the Provider's Service. See [[Authorization Request]]
 
 4. When the visitor is not yet logged-in or registered, it needs to take that action.  Once the visitor is logged-in, we know the Account.
 
-5. The Provider's Session leads to a Service definition.
+5. The provider's Application Session leads to a Service definition.
 
 6. When the Account has no Contact for the Service, it will be asked to create one.  The Contract is assigned to a personal Identity or a group.
 
@@ -71,7 +71,7 @@ Examples on all pages show certain constants, which may change over time (as lon
 
   * `$oc_connect` is either `$oc_connect_live` or `$oc_connect_test` (OAuth2 Authorization Endpoint)
   * `$oc_connect_live` is `https://connect.open-console.eu`, but not yet available
-  * `$oc_connect_test` is `https://demo-connect.open-console.eu`
+  * `$oc_connect_test` is `https://connect-test.open-console.eu`
   * `$oc_context` is `https://connect.open-console.eu/schema/v001`
 
 Values presented at Application login:
