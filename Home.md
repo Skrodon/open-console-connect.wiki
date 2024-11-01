@@ -34,32 +34,51 @@ Only Sessions and Grants (both are temporary) and Contracts (long lasting) are v
 
 ## The flow
 
-A connection is established via OAuth2, which results in a visitor Session(-ID):
+### 1. Preparation
 
-1. In preparation, the Provider logs-in to Open Console, with a nickname and secret key specifically set for one Service which describes the data needs for that Application.  Returned is a Session(-ID), which can be reused for considerable time: you may save it. See [[Application Session]]
+1.1 Someone at the Provider creates a personal Account.
 
-2. the Provider has a website which hosts an Application.  That Application contains a "Login via Open Console" button. See [[Login Button]]
+1.2 That person creates a personal Identity which relates to the Provider.
 
-3. A click on that login button starts an OAuth2 authentication process for the visitor (user).  The visitor gets redirected to the Open Console "Connect" interface, with the Session (ID) of the Provider's Service. See [[Authorization Request]]
+1.3 He/She also creates a Group which will list all people (Identities) which together manage some web-based service.
 
-4. When the visitor is not yet logged-in or registered, it needs to take that action.  Once the visitor is logged-in, we know the Account.
+1.4 One of the Group administrators can add a Service description to the Group for that web-service.
 
-5. The provider's Application Session leads to a Service definition.
+1.5 The Service gets assigned a specific token.  The Provider also configures a secret.  Both are to be configured in the Application.
 
-6. When the Account has no Contact for the Service, it will be asked to create one.  The Contract is assigned to a personal Identity or a group.
+### 2. Application
 
-7. The Account may have a personal Identity which has a Contract for the Service.  In which case, the active personal Identity is known.
+2.1 When one of the instances of the Application starts, it will connect to Open Console to get a temporary Application Session token. See the [[Application Session]] REST calls.
 
-8. The Account might be member of a group Identity, which has a Contract for the Service.  In this case, we have both an active personal and group Identity.
+2.2 That session token will be visible during the user login process, hence must be refreshed regularly, for instance every day.
 
-9. Based on the rules of the Contract, Open Console extracts personal and group details into a Grant.  The Grant may contain proofs, for instances about email-address and website ownership.  See the [[Structure of a Grant]].
+2.3 the Provider has a website which hosts an Application.  That Application contains a "Login via Open Console" button. See [[Login Button]]
 
-10. Coming back to the Application, the visitor presents its Grant. The Application may require additional authorization infrastructure, because the Contract offers few features to support this.  See [[Authorization Response]].
+### 3. The User
 
-11. The Application can ask for details in the Grant: the Contract ID, who uses it (selected personal and group details), etc.  See [[Request Grant]]
+3.1 A click on login button starts an OAuth2 authentication process for the visitor (user).  The User gets redirected to the Open Console "Connect" interface. See [[Authorization Request]]
 
-12. As long as a Contract between an Account and a Service exists, the Contract's ID will not change: the Provider can use it to related visitor sessions over time.  Provided visitor details, however, may change each time a new Grant is established.
+3.2 When the User is not yet logged-in or registered, it needs to take that action.
 
+3.3 Once the User is logged-in, we know the Account.  Together with the application Session, we can see whether the User has recently Complied to the Service.  In this case, we can immediately redirect the User to the Application.
+
+3.4 When the User has no Contract for the Service, it needs to create one for a personal Identity or one of the Groups.
+
+3.5 With the Contract, the User enters the procedure of Complying to the requirements: fill in the right facts to complete the Contract form.  When nothing has changed, the User gets directly to the Application.
+
+3.6 The User will be asked to check whether the Comply is still correct when the personal Identity, the Group, the Contract, or the Service has changed since last use.
+
+3.7 In other cases, the User MAY get a few seconds chance to interrupt the automatic login, to inspect the data which is exchanged.
+
+### 4. User Information
+
+4.1 The Application receives login ID (the Comply ID), as proof that the User can access.
+
+4.2 With the login ID, the Application can ask for the content of the Comply, with some additional information.  The returned structure is called a Grant.  See [[Structure of a Grant]].
+
+4.3 The Grant is requested via the Application Session, the back-channel in the OAuth2 sense. See [[Request Grant]]
+
+4.4 As long as a Contract between an Account or Group with a Service exists, the Contract's ID will not change: the Provider can use it to related user visits over time.  Provided user details, however, may change each time a login is established or refreshed.
 
 
 ## Technology
