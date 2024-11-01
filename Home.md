@@ -8,23 +8,27 @@ Compared to [[OpenID|https://openid.net/specs/openid-connect-core-1_0.html]], th
 
 ## Terms
 
-* **ID**, identifier assigned the Open Console instance.  IDs are cryptographically random, and max 128 printable ASCII characters long, a [[Bearer token (RFC6750)|http://tools.ietf.org/html/rfc6750]].  We MAY implement [[token introspection (RFC7662)|https://datatracker.ietf.org/doc/html/rfc7662]] on those IDs.
+* **ID**, identifier assigned the Open Console data object.  IDs are cryptographically random, and max 128 printable ASCII characters long, a [[Bearer token (RFC6750)|http://tools.ietf.org/html/rfc6750]].  They show the application which created them, and the class of the object.  We MAY implement [[token introspection (RFC7662)|https://datatracker.ietf.org/doc/html/rfc7662]] on those IDs.
 
-* **Identity** (represented by an ID), personal or group Identity in Open Console.  An Identity collects personal respectively organizational information.
+* **Account**, one login in Open Console.  Collects personal Identities, memberships of Groups, collected Proofs, own published Services, and established Contracts.
 
-* **Account** (represented by an ID), one login in Open Console.  Collects personal Identities, memberships of Groups, collected Proofs, own published Services, and established Contracts. 
+* (Personal) **Identity**, a collection of personal data for the owner of the Account.
 
-* **Provider** (represented by an Identity), owns one or more Service definitions within Open Console.
+* **Group** (Identity), a collection of identities which together maintain organization data. 
 
-* **Application**, is a (web)service which is offered by the Provider.  Open Console is used as authentication for it.
+* **Provider** (represented by Group), owns one or more Service definitions within Open Console.
 
-* **Service** (represented by an ID), describes which requirements need to be fulfilled for an Identity to get access to an Application of the Provider
+* **Application**, is an instance of the (web)service which is operated by the Provider. One service may run in a cloud of servers, which can each separately login as Application.
 
-* **Session** (represented by an ID), is linking the Application with the Service definition.
+* **Service**, describes which requirements need to be fulfilled for an Identity to get access to an Application of the Provider
 
-* **Contract** (represented by an ID), contains the agreement between the Provider and a personal or group Identity.
+* **Session**, is linking the Application with the Service definition.
 
-* **Grant** (represented by an ID), is a token which represents the access to the Application. It captures facts from the Account, personal and optional group Identity, the Contract, and administrative facts like expiration. The Application may wish to refer to the Grant as "user" or "identity" in the OpenID sense.
+* **Contract**, contains the agreement between the Provider and a personal Identity or a group to use a Service.  The Contract lists which information is needed, and states license and other facts typically found in a paper contract.
+
+* **Comply** groups the information which is actually used to apply the Contract: it contains the actual data which is shared with the Application.
+
+* **Grant**, is a token which represents the access to the Application. It captures facts from the Account, personal and optional group Identity, the Contract, and administrative facts like expiration. The Application may wish to refer to the Grant as "user" or "identity" in the OpenID sense.
 
 Only Sessions and Grants (both are temporary) and Contracts (long lasting) are visible: all other IDs stay internal in Open Console.
 
