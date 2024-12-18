@@ -11,7 +11,7 @@ This request message contains the following fields.
   * `scope`: might be used in the future, to specify sub-Service access
   * `state`: should be used by the application for security reasons
 
-The endpoint is `$login` from the application login (the URL found in field `$session->{connect}{user_login}`)
+The endpoint is `$login` from the application login (the URL found in field `$session->{endpoints}{user_login}`)
 
 The request looks like this:
 ```
