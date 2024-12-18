@@ -15,7 +15,7 @@ First, send this REST message:
 
   {  "secret" : "your server secret",
      "server":  "your instance identification",
-     "api_version": "1.0",
+     "api_version": "1.0.0",
      "jwt": false,
   }
 ```
