@@ -19,6 +19,8 @@ First, send this REST message:
      "jwt": false,
   }
 ```
+The `api_version` tells the connect server which version of the API you implemented.  The server will try to give you some additional backward compatibility.  Open Console may send you an email when it detects that support for your API version will change.
+
 The `jwt=false` optional parameter flags whether [[JWT for Oauth2 (RFC9068)|https://datatracker.ietf.org/doc/html/rfc9068]] is supported by the client.  On the moment, this is not implemented.  The default is `false`.
 
 Its response will be something like
