@@ -28,6 +28,10 @@ Its response will be something like
   Content-Type: application/json; charset=UTF-8
 
   {
+    'connect': {
+       'api-version': '1.0.0',
+       'instance': 'devel01',
+    },
     'session': {
        'bearer': $app_session,    # this is important: the Session ID
        'created': $now,
@@ -36,7 +40,7 @@ Its response will be something like
     'service': {                  # some convenience service information
        'name': 'My AppName in OC'
     },
-    'connect': {                  # configuration of Open Console Connect
+    'endpoints': {                 # configuration of Open Console Connect
        'user_login':    $myaccess,    # absolute URL (access_token_path)
        'refresh_login': $myrefresh,   # absolute URL (refresh_token_path)
        'user_info':     $myuserinfo,  # absolute URL (userinfo_path)
