@@ -30,7 +30,7 @@ Its response will be something like
   {
     'connect': {
        'api-version': '1.0.0',
-       'instance': 'devel01',
+       'instance': 'cd001',
     },
     'session': {
        'bearer': $app_session,    # this is important: the Session ID
