@@ -5,7 +5,7 @@ Templates for a nice "Login via Open Console" button.
 Each version of the button, independent of the visualization framework, uses the same parameters.  Be careful with
 the escaping.
 
-Parameter `$login` is taken from the login answer: the url in `$session->{connect}{user_login}`.  The `$bearer` is also taken from your application login session: the value of `$session->{session}{bearer}`.  Both values do not contain characters which require encoding.
+Parameter `$login` is taken from the login answer: the url in `$session->{endpoints}{user_login}`.  The `$bearer` is also taken from your application login session: the value of `$session->{session}{bearer}`.  Both values do not contain characters which require encoding.
 
 The `$state` value is a security measure, as advised by the OAuth2 spec: you should use a random value to fight replay attempts.  Relate that value to the cookie of the user of your application website, and check it when the user comes back to you via the Open Console authentication.  You may need hex-utf8 parameter encoding on the state value you choose.
 
