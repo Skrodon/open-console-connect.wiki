@@ -84,7 +84,7 @@ Only Sessions and Grants (both are temporary) and Contracts (long lasting) are v
 ## Technology
 
   * The visitor is directed around using [[OAuth2 (RFC6749)|https://datatracker.ietf.org/doc/html/rfc6749]]
-  * The side-channel messages use [[JSON-LD v1.1|https://www.w3.org/TR/json-ld11/]] for serialization, and [[JWT (RFC7519)|https://datatracker.ietf.org/doc/html/rfc7519]] for signing
+  * In the future, the side-channel messages will [[JSON-LD v1.1|https://www.w3.org/TR/json-ld11/]] for serialization, and [[JWT (RFC7519)|https://datatracker.ietf.org/doc/html/rfc7519]] for signing, but this is not implemented yet.
   * Messages are transported over a REST interface to the Connect server.
   * Open Console Connect actions run separately from the Open Console Owner website.
 
