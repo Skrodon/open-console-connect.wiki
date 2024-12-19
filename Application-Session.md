@@ -13,8 +13,8 @@ First, send this REST message:
   Authentication: Bearer $service_token
   Content-Type: application/json
 
-  {  "secret" : "your server secret",
-     "server":  "your instance identification",
+  {  "secret": "your server secret",
+     "instance":  "your instance identification",
      "api_version": "1.0.0",
      "jwt": false,
   }
