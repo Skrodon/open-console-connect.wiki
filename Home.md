@@ -48,11 +48,13 @@ Only Sessions and Grants (both are temporary) and Contracts (long lasting) are v
 
 ### 2. Application
 
-2.1 When one of the instances of the Application starts, it will connect to Open Console to get a temporary Application Session token. See the [[Application Session]] REST calls.
+2.1 [[API versioning]] plan.
 
-2.2 That session token will be visible during the user login process, hence must be refreshed regularly, for instance every day.
+2.2 When one of the instances of the Application starts, it will connect to Open Console to get a temporary Application Session token. See the [[Application Session]] REST calls.
 
-2.3 the Provider has a website which hosts an Application.  That Application contains a "Login via Open Console" button. See [[Login Button]]
+2.3 That session token will be visible during the user login process, hence must be refreshed regularly, for instance every day.
+
+2.4 the Provider has a website which hosts an Application.  That Application contains a "Login via Open Console" button. See [[Login Button]]
 
 ### 3. The User
 
