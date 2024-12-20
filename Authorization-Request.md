@@ -5,7 +5,7 @@ The Authorization Request is described in [[OAuth2 RFC6749 section 4.1|https://d
 
 This request message contains the following fields.
 
-  * `response_type`. Value MUST be set to "code".
+  * `response_type`. Value MUST be set to "`code`".
   * `client_id`, use the `$app_session` ID
   * `redirect_uri`: not used, because the Service definition knows where to redirect to
   * `scope`: might be used in the future, to specify sub-Service access
