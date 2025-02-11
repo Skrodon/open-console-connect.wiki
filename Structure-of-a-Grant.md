@@ -29,11 +29,11 @@ When the Contract is needed to produce a new Grant, it is checked whether things
 The highest level of Grant looks like below.  It can be wrapped into a large JSON document, and will probably be signed via JWT.
 ```
   {
-    'id': 'WDJ@OI@JOJiqjodihohOhoh', # expires after some time
+    'id': 'WDJ@OI@JOJiqjodihohOhoh', # may change over time (is comply id)
     'expires': $expires,
-    'service':  {
-       'websites': [ 'https://www.doe.com' ],
-       'version': '2021v1'
+    'contract': {
+        'id': 'xyz:C:WDJ@OI@JOJWqjqljdoiqjodihohOhoh', # never changes
+        'signed_on': '2022-12-21T15:34:12Z',
     },
     'account': {            # Optional: selected facts of the Account
        'created': '2022-12-21T15:34:12Z',
@@ -41,14 +41,13 @@ The highest level of Grant looks like below.  It can be wrapped into a large JSO
     },
     'person': {             # Optional: selected facts of a personal Identity
        'name': 'John Doe',
-       'email': [ 'joe@doe.com', 'joe@example.com' ]
+       'email': 'joe@example.com'
     },
-    'group': {              # Optional: selected facts of a group Identity
+    'group': {              # Optional: selected facts of a Group identity
     },
-    'contract': {
-        'id': 'xyz:C:WDJ@OI@JOJWqjqljdoiqjodihohOhoh', # never changes
-        'created': '2022-12-21T15:34:12Z',
-        'last_confirm': '2022-12-21T15:36:12Z'
+    'assets': {             # Optional: the selected assets for the service
+        'emailaddrs': [ 'joe@doe.org' ],
+        'websites': [ 'https://www.doe.org' ],
     },
     'proofs': [ ... ]
   }
@@ -56,8 +55,7 @@ The highest level of Grant looks like below.  It can be wrapped into a large JSO
 
 The `proofs` ARRAY contains proofs for the selected facts, as far as required by the Service specification.  Proofs look like this:
 ```
-  { 'set': 'emailaddrs',
-    'element': 'emailaddr',
+  { 'asset': 'emailaddr',
     'algorithm': 'email',
     'score': 50,
     'name': 'joe@doe.com',
@@ -66,7 +64,7 @@ The `proofs` ARRAY contains proofs for the selected facts, as far as required by
   }
 ```
 
-  * A `quality` of `0` means: "not proven".  A higher `quality` means more trust.
+  * A `score` of `0` means: "not proven".  A higher `quality` means more trust.
   * The `algorithms` will be explained elsewhere in this wiki.
-  * The `proofs` will only contain proofs for values which are included in the `service`, `account`, `person`, or `group` structures.
+  * The `proofs` will only contain proofs for values which are included in the `person`, `group`, and `assets` structures.
   * The structures will not show any ID, except the contract ID.
