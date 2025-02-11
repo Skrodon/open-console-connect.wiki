@@ -58,9 +58,9 @@ The `proofs` ARRAY contains proofs for the selected facts, as far as required by
 ```
   { 'set': 'emailaddrs',
     'element': 'emailaddr',
-    `algorithm': 'email',
-    'quality': 50,
-    'about': 'joe@doe.com',
+    'algorithm': 'email',
+    'score': 50,
+    'name': 'joe@doe.com',
     'created': '2024-08-04T12:23:34Z',
     'expires': '2024-08-04T12:23:34Z',
   }
