@@ -1,12 +1,12 @@
 Close to all logins will be followed by collecting the Grant details.
 
-# Get the information about a Grant: userinfo
+# Get the information about a Grant: user_grant
 
 The commonly used term for the data which is exchanged between the Application and the Authentication server is `userinfo`, so this name is used here.  However, with Open Console, the Grant contains much more information than only some personal user data.
 
 The request will be
 ```
-  GET /grant/userinfo&grant=$mygrant
+  GET /user/grant&token=$login_id
   Host: $oc_connect
   Authentication: Bearer $bearer
 ```
