@@ -17,9 +17,9 @@ The `$bearer` originates from your application instance login reply: `session/be
 
 Various responses are possible:
   * `5XX` for any technical problem
-  * `HTTP_PRECONDITION_FAILED` (), the `$code` is missing
-  * `HTTP_NOT_ACCEPTABLE` (), the `$code` is not a valid token or not a comply token
-  * `HTTP_NOT_FOUND` (), the comply related to the token does not exist (anymore)
+  * `HTTP_PRECONDITION_FAILED` (412) the `$code` is missing
+  * `HTTP_NOT_ACCEPTABLE` (406), the `$code` is not a valid token or not a comply token
+  * `HTTP_NOT_FOUND` (404), the comply related to the token does not exist (anymore)
   * `HTTP_OK` (200), grant attached.  See [[Grant specification|https://github.com/Skrodon/open-console-connect/wiki/Structure-of-a-Grant#the-grant-content]]
 
 All non-5XX responses return a JSON document.
