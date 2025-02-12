@@ -2,27 +2,24 @@ Close to all logins will be followed by collecting the Grant details.
 
 # Get the information about a Grant: user_grant
 
-The commonly used term for the data which is exchanged between the Application and the Authentication server is `userinfo`, so this name is used here.  However, with Open Console, the Grant contains much more information than only some personal user data.
+Parameter `$user_grant` is taken from the application login answer: the url in `$session->{endpoints}{user_grant}`. The `$bearer` is also taken from your application login session: the value of `$session->{session}{bearer}`. Both values do not contain characters which require encoding.
+
+The `$code` is the user representing token, which
 
 The request will be
 ```
-  GET /user/grant&token=$login_id
-  Host: $oc_connect
+  GET $user_grant(path)?code=$code
+  Host: $user_grant(host)
   Authentication: Bearer $bearer
 ```
 
 The `$bearer` originates from your application instance login reply: `session/bearer` (some token containing `:T:`)
 
-The response contains a [[Grant specification|https://github.com/Skrodon/open-console-connect/wiki/Structure-of-a-Grant#the-grant-content]]
-```
-  HTTP/1.1 200 OK
-  Content-Type: application/json
+Various responses are possible:
+  * `5XX` for any technical problem
+  * `HTTP_PRECONDITION_FAILED` (), the `$code` is missing
+  * `HTTP_NOT_ACCEPTABLE` (), the `$code` is not a valid token or not a comply token
+  * `HTTP_NOT_FOUND` (), the comply related to the token does not exist (anymore)
+  * `HTTP_OK` (200), grant attached.  See [[Grant specification|https://github.com/Skrodon/open-console-connect/wiki/Structure-of-a-Grant#the-grant-content]]
 
-  { 'expires': $expires,
-    'service':  { ... },
-    'account':  { ... },
-    'person':   { ... },
-    'group':    { ... },
-    'contract': { ... },
-    'proofs': [ { ... }, ... ]
-  }
+All non-5XX responses return a JSON document.
