@@ -15,10 +15,10 @@ The request will be
 
 The `$bearer` originates from your application instance login reply: `session/bearer` (some token containing `:T:`)
 
-Various responses are possible:
-  * `5XX` for any technical problem
+Besides the Application Session Errors, you can also get:
   * `HTTP_PRECONDITION_FAILED` (412) the `$code` is missing
   * `HTTP_NOT_ACCEPTABLE` (406), the `$code` is not a valid token or not a comply token
+  * `HTTP_BAD_REQUEST` (400), the token is not a comply id
   * `HTTP_NOT_FOUND` (404), the comply related to the token does not exist (anymore)
   * `HTTP_EXPECTATION_FAILED` (417), the comply does not belong the application service
   * `HTTP_OK` (200), grant attached.  See [[Grant specification|https://github.com/Skrodon/open-console-connect/wiki/Structure-of-a-Grant#the-grant-content]]
