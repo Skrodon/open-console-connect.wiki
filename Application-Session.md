@@ -77,4 +77,34 @@ This leads to a response like
     'grace_end': '2026-03-08T12:12:12Z'
   }
 ```
-  
+
+# Generic Application Errors
+
+The application handles it back-channel communication via a REST interface.
+
+When a `5XX` response is received, then usually a `text/html` body is included.  For all other response
+codes, an `application/json` is contained.  When the response code is `HTTP_OK` (200), then the REST call
+has produced its expected result.  Otherwise, the response is an error.
+
+Error replies look like this:
+```http
+HTTP/1.0 400 Bad Request
+Content-Type: application/json
+
+{ "ErrorCode": 400,
+  "Message": "The code is not a comply id."
+}
+```
+
+# Generic Application Session Errors
+
+After login, all requests will carry an `Authentication` header, containing `Bearer $token`.  The `$token` is the `$session->{session}{bearer}`.
+
+Besides issues with handling specific requests, there are also issues which are generic for any REST call... usually related to
+the Baerer token.
+
+  * `HTTP_UNAUTHORIZED` (401), Authorization header missing or incorrectly formatted
+  * `HTTP_BAD_REQUEST` (400), the bearer token is either not native to Open Console, or not an appsession token
+  * `HTTP_GONE` (410), the token seems valid, but cannot be found in the database (anymore)
+  * `HTTP_UPGRADE_REQUIRED` (426), the session has expired: call appLogin again
+
