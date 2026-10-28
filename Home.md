@@ -16,7 +16,7 @@ Compared to [[OpenID|https://openid.net/specs/openid-connect-core-1_0.html]], th
 
 * **Group** (Identity), a collection of identities which together maintain organization data. 
 
-* **Provider** (represented by Group), owns one or more Service definitions within Open Console.
+* **Provider** (is a Group), owns one or more Service definitions within Open Console.
 
 * **Application**, is an instance of the (web)service which is operated by the Provider. One service may run in a cloud of servers, which can each separately login as Application.
 
